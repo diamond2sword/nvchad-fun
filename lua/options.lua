@@ -13,5 +13,5 @@ o.clipboard = ""
 o.showbreak = "=== "
 
 -- lsp
-vim.lsp.set_log_level("off")
+vim.lsp.log.set_level("off")
 vim.diagnostic.enable(false)
