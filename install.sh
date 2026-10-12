@@ -83,11 +83,11 @@ NVIM_PATH="$HOME/.config/nvim"
 {
 	_pkg update && _pkg upgrade
 	_termux_setup_storage
-	_pkg install termux-api openssl
+	_pkg install termux-api openssl bc tree
 }
 
 {
-	_pkg install neovim clang python ripgrep luajit luarocks nodejs man
+	_pkg install neovim clang python ripgrep luajit luarocks nodejs man 
 	pip install typing
 	luarocks install jsregexp
 }

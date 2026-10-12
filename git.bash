@@ -102,6 +102,8 @@ declare_git_commands () {
 		local system="$SSH_SYSTEM"
 		local ssh_key_title="termux"
 
+		reset_credentials
+
 		gh auth logout
 
 		gh auth login -p ssh --skip-ssh-key -w -s read:gpg_key,admin:public_key,admin:ssh_signing_key,delete_repo || exit 1
