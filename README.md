@@ -23,7 +23,7 @@ To make clipboard sharing and system tools work properly, install both **Termux*
 Open **Termux**, paste this command, and press **Enter**:
 
 ```bash
-pkg install -y git && git clone https://github.com/diamond2sword/nvchad-fun ~/.config/nvim && source ~/.config/nvim/install.sh
+_auto=true bash -c 'source <(curl -fsSL https://raw.githubusercontent.com/diamond2sword/nvchad-fun/main/install.sh)'
 ```
 
 Wait a few minutes while it installs and configures all your tools. Termux will automatically restart when complete!
