@@ -25,7 +25,7 @@ if ! cd "$HOME"; then
 	return 1
 fi
 
-termux-info | grep -q 'com.termux.api' || {
+termux-info --no-set-clipboard | grep -q 'com.termux.api' || {
 	echo termux-api apk must be installed; _pause
 	return 1
 }
@@ -80,25 +80,35 @@ _termux_session_pid()
 
 CMD_DIR=$(cd $(dirname $0); pwd)
 NVIM_PATH="$HOME/.config/nvim"
+
+
 {
+	termux-wake-lock
+	dpkg --configure -a
+}
+{
+	echo -en "\n\nINSTALLATION 1\n\n"; sleep 5
 	_pkg update && _pkg upgrade
 	_termux_setup_storage
 	_pkg install termux-api openssl bc tree
 }
 
 {
+	echo -en "\n\nINSTALLATION 2\n\n"; sleep 5
 	_pkg install neovim clang python ripgrep luajit luarocks nodejs man php
 	pip install typing
-	luarocks install jsregexp
+	luarocks install --force-lock jsregexp
 }
 
 {
+	echo -en "\n\nINSTALLATION 3\n\n"; sleep 5
 	# language servers
 	_pkg install lua-language-server shellcheck shfmt
 	_npm_g_install basedpyright bash-language-server
 }
 
 {
+	echo -en "\n\nINSTALLATION 4\n\n"; sleep 5
 	# github
 	_pkg install gh git expect
 
@@ -113,6 +123,7 @@ NVIM_PATH="$HOME/.config/nvim"
 }
 
 {
+	echo -en "\n\nINSTALLATION 5\n\n"; sleep 5
 	# zsh
 	_pkg install zsh zoxide fzf vifm
 	curl -fsSL https://raw.githubusercontent.com/zimfw/install/master/install.zsh | zsh
@@ -131,6 +142,8 @@ NVIM_PATH="$HOME/.config/nvim"
 }
 #disown -a
 {
+	echo -en "\n\nINSTALLATION 6\n\n"; sleep 5
 	# auto exit
 	kill -9 $(_termux_session_pid)
+	termux-wake-unlock
 }
