@@ -106,7 +106,7 @@ declare_git_commands () {
 
 		gh auth logout
 
-		gh auth login -p ssh --skip-ssh-key -w -s read:gpg_key,admin:public_key,admin:ssh_signing_key,delete_repo || exit 1
+		gh auth login -p ssh --skip-ssh-key -w -s read:gpg_key,admin:public_key,admin:ssh_signing_key,delete_repo
 
 		rm -rf $HOME/.ssh
 
