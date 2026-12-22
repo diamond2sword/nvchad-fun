@@ -120,7 +120,7 @@ declare_git_commands () {
 
 		reset_credentials
 
-		gh auth logout
+		gh auth logout --hostname github.com --user $GH_NAME --no-revoke
 
 		gh auth login -p ssh --skip-ssh-key -w -s read:gpg_key,admin:public_key,admin:ssh_signing_key,delete_repo
 
@@ -229,7 +229,8 @@ EOF
 }
 
 add_ssh_key_to_ssh_agent () {
-	chmod 600 "$SSH_TRUE_DIR/$SSH_KEY_FILE_NAME"
+	mkdir -p "$HOME/.ssh/agent" && chmod 700 "$HOME/.ssh/agent"
+	unset SSH_AUTH_SOCK SSH_AGENT_PID
 	eval "$(ssh-agent -s)"
 	ssh_auth_eval ssh-add "$SSH_TRUE_DIR/$SSH_KEY_FILE_NAME"
 }
