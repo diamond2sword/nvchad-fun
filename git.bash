@@ -11,22 +11,14 @@ main () (
 )
 
 input_paraphrase () {
-	pass_file="$HOME/ssh-key-passphrase.txt"
+		pass_file="$HOME/ssh-key-passphrase.txt"
+
 	if [ -r "$pass_file" ]; then
 		SSH_KEY_PASSPHRASE="$(cat "$pass_file")"
 		echo "Loaded SSH passphrase from $pass_file."
 	else
-		read -rsp "Enter SSH key passphrase: " SSH_KEY_PASSPHRASE
+		read -rp "Enter SSH key passphrase: " SSH_KEY_PASSPHRASE
 		printf '\n'
-		read -rsp "Confirm SSH key passphrase: " SSH_KEY_PASSPHRASE_CONFIRM
-		printf '\n'
-
-		if [ "$SSH_KEY_PASSPHRASE" != "$SSH_KEY_PASSPHRASE_CONFIRM" ]; then
-			echo "Passphrases do not match." >&2
-			unset SSH_KEY_PASSPHRASE SSH_KEY_PASSPHRASE_CONFIRM
-			return 1 2>/dev/null || exit 1
-		fi
-		unset SSH_KEY_PASSPHRASE_CONFIRM
 	fi
 }
 
