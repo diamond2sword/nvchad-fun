@@ -13,21 +13,25 @@ return {
     end,
   },
 
-  {
-  	"nvim-treesitter/nvim-treesitter",
-  	opts = {
-  		ensure_installed = {
-        "lua", "c", "cpp", "python",
-				"bash", "vim", "vimdoc",
-				"gdscript", "godot_resource", "gdshader"
-  			-- "vim", "lua", "vimdoc",
-  			--   "html", "css"
-  		},
-			lazy = true,
-			build = ':TSUpdate',
-			event = 'BufReadPre',
-  	},
-  },
+	{
+		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
+		build = ":TSUpdate",
+		opts = {
+			ensure_installed = {
+				"lua", "c", "cpp", "python",
+				"bash", "zsh", "vim", "vimdoc",
+				"html", "css", "php",
+			},
+		},
+		config = function(_, opts)
+			local ok, configs = pcall(require, "nvim-treesitter.configs")
+			if ok then
+				configs.setup(opts)
+			end
+		end,
+	},
+
 
   {
     "rcarriga/nvim-notify",

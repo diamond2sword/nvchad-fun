@@ -82,16 +82,16 @@ CMD_DIR=$(cd $(dirname $0); pwd)
 NVIM_PATH="$HOME/.config/nvim"
 
 
-{
-	termux-wake-lock
-	dpkg --configure -a
-}
+dpkg --configure -a
+
 {
 	echo -en "\n\nINSTALLATION 1\n\n"; sleep 5
 	_pkg update && _pkg upgrade
 	_termux_setup_storage
 	_pkg install termux-api openssl bc tree
 }
+	
+termux-wake-lock
 
 {
 	echo -en "\n\nINSTALLATION 2\n\n"; sleep 5
@@ -120,6 +120,7 @@ NVIM_PATH="$HOME/.config/nvim"
 	fi
 
 	nvim --headless '+Lazy! sync' +qa
+	nvim --headless '+TSInstallAll' +qa
 }
 
 {
@@ -138,12 +139,11 @@ NVIM_PATH="$HOME/.config/nvim"
 
 	termux-reload-settings
 	chsh -s zsh
+	termux-wake-unlock
 	zsh
 }
 #disown -a
 {
-	echo -en "\n\nINSTALLATION 6\n\n"; sleep 5
 	# auto exit
 	kill -9 $(_termux_session_pid)
-	termux-wake-unlock
 }
