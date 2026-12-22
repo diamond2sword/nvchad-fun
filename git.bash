@@ -11,15 +11,18 @@ main () (
 )
 
 input_paraphrase () {
-		pass_file="$HOME/ssh-key-passphrase.txt"
+	pass_file="$HOME/ssh-key-passphrase.txt"
 
-	if [ -r "$pass_file" ]; then
+	if [ -r "$pass_file" ] && [ -s "$pass_file" ]; then
 		SSH_KEY_PASSPHRASE="$(cat "$pass_file")"
 		echo "Loaded SSH passphrase from $pass_file."
 	else
 		read -rp "Enter SSH key passphrase: " SSH_KEY_PASSPHRASE
 		printf '\n'
+		printf '%s\n' "$SSH_KEY_PASSPHRASE" > "$pass_file"
+		chmod 600 "$pass_file"
 	fi
+
 }
 
 declare_strings () {
