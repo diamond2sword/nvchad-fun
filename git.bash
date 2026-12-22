@@ -3,11 +3,32 @@
 # shellcheck disable=SC2034,SC2317,SC2207,SC2046,SC2005,SC2002,SC2086,SC2115
 
 main () (
+	input_paraphrase
 	declare_strings "$@"
 	declare_ssh_auth_eval
 	add_ssh_key_to_ssh_agent
 	exec_git_command "$@"
 )
+
+input_paraphrase () {
+	pass_file="$HOME/ssh-key-passphrase.txt"
+	if [ -r "$pass_file" ]; then
+		SSH_KEY_PASSPHRASE="$(cat "$pass_file")"
+		echo "Loaded SSH passphrase from $pass_file."
+	else
+		read -rsp "Enter SSH key passphrase: " SSH_KEY_PASSPHRASE
+		printf '\n'
+		read -rsp "Confirm SSH key passphrase: " SSH_KEY_PASSPHRASE_CONFIRM
+		printf '\n'
+
+		if [ "$SSH_KEY_PASSPHRASE" != "$SSH_KEY_PASSPHRASE_CONFIRM" ]; then
+			echo "Passphrases do not match." >&2
+			unset SSH_KEY_PASSPHRASE SSH_KEY_PASSPHRASE_CONFIRM
+			return 1 2>/dev/null || exit 1
+		fi
+		unset SSH_KEY_PASSPHRASE_CONFIRM
+	fi
+}
 
 declare_strings () {
 	REPO_NAME="nvchad-fun"
